@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diwali Content Calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f7f6fa;
+  --panel: #ffffff;
+  --ink: #1f1b3a;
+  --ink-2: #5a5672;
+  --ink-3: #8a879c;
+  --rule: #e3e1ec;
+  --track: #efedf5;
+  --lamp: #d98e04;
+  --lamp-glow: rgba(217, 142, 4, .18);
+  --win: #1f1b3a;
+  --bar-muted: #c9c6d8;
+  --context: #b3b0c4;
+  --t-gifting: #2a78d6; --t-sales: #eb6834; --t-decor: #1baf7a; --t-recipes: #eda100;
+  --t-greetings: #e87ba4; --t-fashion: #008300; --t-rituals: #6250d6; --t-travel: #e34948;
+  --t-other: #8a879c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #14122a; --panel: #1c1a35; --ink: #eeedf6; --ink-2: #b9b6cc; --ink-3: #8c89a3;
+    --rule: #2e2b4a; --track: #24223f; --lamp: #f2b33d; --lamp-glow: rgba(242, 179, 61, .22);
+    --win: #eeedf6; --bar-muted: #4a4768; --context: #5d5a7a;
+    --t-gifting: #3987e5; --t-sales: #d95926; --t-decor: #199e70; --t-recipes: #c98500;
+    --t-greetings: #d55181; --t-fashion: #008300; --t-rituals: #9085e9; --t-travel: #e66767;
+    --t-other: #8c89a3;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #14122a; --panel: #1c1a35; --ink: #eeedf6; --ink-2: #b9b6cc; --ink-3: #8c89a3;
+  --rule: #2e2b4a; --track: #24223f; --lamp: #f2b33d; --lamp-glow: rgba(242, 179, 61, .22);
+  --win: #eeedf6; --bar-muted: #4a4768; --context: #5d5a7a;
+  --t-gifting: #3987e5; --t-sales: #d95926; --t-decor: #199e70; --t-recipes: #c98500;
+  --t-greetings: #d55181; --t-fashion: #008300; --t-rituals: #9085e9; --t-travel: #e66767;
+  --t-other: #8c89a3;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font: 400 16px/1.55 "Hind", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 40px 32px 72px; }
+h1, h2 { font-family: "Rozha One", Georgia, serif; font-weight: 400; letter-spacing: -.01em; margin: 0; }
+h1 { font-size: clamp(2.4rem, 5.4vw, 4.1rem); line-height: 1.02; max-width: 15ch; }
+h2 { font-size: 1.75rem; line-height: 1.15; }
+p { margin: 0; }
+.lead { font-size: 1.2rem; line-height: 1.5; color: var(--ink-2); max-width: 62ch; margin-top: 18px; }
+.lead strong { color: var(--ink); font-weight: 600; }
+.sub { color: var(--ink-2); max-width: 64ch; margin-top: 6px; }
+
+header.top { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 26px; color: var(--ink-2); font-size: .95rem; }
+.facts b { display: block; color: var(--ink); font-weight: 600; font-size: 1.05rem; }
+.theme-btn {
+  font: 500 .9rem "Hind", sans-serif; color: var(--ink-2); background: transparent;
+  border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; cursor: pointer;
+}
+.theme-btn:hover { color: var(--ink); border-color: var(--ink-3); }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+
+section { margin-top: 64px; }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+
+/* ---------- hero timeline ---------- */
+.timeline { margin-top: 40px; position: relative; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; color: var(--ink-2); margin-bottom: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.sw.prep { background: var(--ink-3); opacity: .35; width: 20px; }
+.sw.demand { background: var(--ink-3); width: 20px; }
+.sw.peak { width: 10px; height: 10px; border-radius: 50%; background: var(--panel); border: 2px solid var(--ink); }
+
+.tl-grid { --label: 240px; position: relative; }
+.tl-axis, .tl-row { display: grid; grid-template-columns: var(--label) 1fr; align-items: center; }
+.tl-axis { height: 30px; font-size: .82rem; color: var(--ink-3); }
+.tl-axis .ticks { position: relative; height: 100%; border-bottom: 1px solid var(--rule); }
+.tick { position: absolute; bottom: 6px; transform: translateX(-50%); white-space: nowrap; }
+.tick::after { content: ""; position: absolute; left: 50%; bottom: -7px; height: 5px; border-left: 1px solid var(--rule); }
+.tl-row { min-height: 40px; border-bottom: 1px solid var(--rule); cursor: default; }
+.tl-row:focus-visible { outline-offset: -2px; }
+.tl-row .label { padding-right: 16px; font-weight: 500; line-height: 1.25; }
+.tl-row .label small { display: block; color: var(--ink-3); font-weight: 400; font-size: .82rem; }
+.tl-row .track { position: relative; height: 40px; }
+.tl-row:hover .track, .tl-row:focus-visible .track { background: var(--track); }
+.seg { position: absolute; top: 14px; height: 12px; }
+.seg.prep { opacity: .32; border-radius: 4px 0 0 4px; }
+.seg.demand { border-radius: 0 4px 4px 0; }
+.peak-dot {
+  position: absolute; top: 20px; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+  background: var(--panel); border: 2px solid var(--ink); box-shadow: 0 0 0 2px var(--panel);
+}
+.lamp-line {
+  position: absolute; top: 30px; bottom: 0; width: 0; border-left: 2px solid var(--lamp);
+  box-shadow: 0 0 14px 4px var(--lamp-glow); pointer-events: none;
+}
+.lamp-tag {
+  position: absolute; top: -2px; transform: translateX(-50%); color: var(--lamp);
+  font-weight: 600; font-size: .85rem; white-space: nowrap; display: flex; align-items: center; gap: 5px;
+}
+.lamp-tag svg { width: 14px; height: 16px; }
+@media (prefers-reduced-motion: no-preference) {
+  .lamp-line { animation: kindle 1.4s ease-out .2s both; }
+  @keyframes kindle { from { opacity: 0; box-shadow: 0 0 0 0 transparent; } to { opacity: 1; } }
+}
+
+/* ---------- curves ---------- */
+.multiples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
+.mult h3 { font: 600 1rem/1.3 "Hind", sans-serif; margin: 0; }
+.mult p { color: var(--ink-3); font-size: .86rem; }
+.mult svg { display: block; width: 100%; height: auto; margin-top: 6px; overflow: visible; }
+.axis-text { fill: var(--ink-3); font-size: 10px; font-family: "Hind", sans-serif; }
+.gridline { stroke: var(--rule); stroke-width: 1; }
+.key { display: flex; gap: 20px; font-size: .9rem; color: var(--ink-2); }
+.key span { display: inline-flex; align-items: center; gap: 7px; }
+.key i { width: 20px; height: 0; display: inline-block; border-top: 2px solid var(--ink); }
+.key i.ctx { border-top: 2px solid var(--context); }
+
+/* ---------- reliability ---------- */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.hbar { display: grid; grid-template-columns: 170px 1fr 56px; align-items: center; gap: 12px; min-height: 34px; }
+.hbar .name { color: var(--ink-2); font-size: .95rem; line-height: 1.2; }
+.hbar .name.win { color: var(--ink); font-weight: 600; }
+.hbar .bar { height: 12px; border-radius: 0 4px 4px 0; background: var(--bar-muted); }
+.hbar .bar.win { background: var(--win); }
+.hbar .val { text-align: right; font-weight: 500; }
+.note { color: var(--ink-3); font-size: .88rem; margin-top: 14px; max-width: 54ch; }
+
+/* ---------- table ---------- */
+.table-wrap { overflow-x: auto; border-top: 2px solid var(--ink); }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 820px; }
+th { text-align: left; font-weight: 600; color: var(--ink-2); padding: 0; border-bottom: 1px solid var(--rule); }
+th button {
+  all: unset; display: flex; align-items: center; gap: 4px; padding: 12px 12px 10px 0; cursor: pointer; width: 100%;
+}
+th button:focus-visible { outline: 2px solid var(--lamp); }
+th button[aria-sort="ascending"]::after { content: "▲"; font-size: .6rem; }
+th button[aria-sort="descending"]::after { content: "▼"; font-size: .6rem; }
+td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td small { display: block; color: var(--ink-3); font-size: .82rem; }
+.pri { display: flex; align-items: center; gap: 10px; }
+.pri .bar { height: 8px; border-radius: 0 3px 3px 0; background: var(--ink); min-width: 2px; }
+.pri .num { width: 34px; text-align: right; }
+.theme-cell { display: inline-flex; align-items: center; gap: 8px; text-transform: capitalize; }
+code { font: .85rem/1.3 ui-monospace, Menlo, monospace; color: var(--ink-2); }
+
+footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--ink-3); font-size: .88rem; }
+footer ul { margin: 8px 0 0; padding-left: 18px; max-width: 80ch; }
+
+/* ---------- tooltip ---------- */
+.tip {
+  position: fixed; z-index: 10; pointer-events: none; background: var(--panel); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; font-size: .88rem; line-height: 1.45;
+  box-shadow: 0 6px 24px rgba(20, 18, 42, .14); max-width: 260px; opacity: 0;
+}
+.tip.on { opacity: 1; }
+.tip b { display: block; font-weight: 600; margin-bottom: 2px; }
+.tip .row { display: flex; justify-content: space-between; gap: 16px; color: var(--ink-2); }
+.tip .row span:last-child { color: var(--ink); font-weight: 500; }
+
+@media (max-width: 900px) {
+  .multiples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 24px 16px 56px; }
+  header.top { grid-template-columns: 1fr; }
+  .theme-btn { justify-self: start; }
+  .tl-grid { --label: 0px; }
+  .tl-axis, .tl-row { grid-template-columns: 1fr; }
+  .tl-axis .spacer { display: none; }
+  .tl-row { padding-top: 8px; }
+  .tl-row .label { padding: 0; font-size: .95rem; }
+  .tl-row .track { height: 30px; }
+  .seg { top: 9px; } .peak-dot { top: 15px; }
+  .multiples { grid-template-columns: 1fr; }
+  .hbar { grid-template-columns: 120px 1fr 48px; }
+  section { margin-top: 48px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 id="title">Diwali content calendar</h1>
+      <p class="lead" id="lead"></p>
+      <div class="facts" id="facts"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button">Dark mode</button>
+  </header>
+
+  <div class="timeline" aria-label="Publishing timeline">
+    <div class="legend" id="tlLegend"></div>
+    <div class="tl-grid" id="tl"></div>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <div>
+        <h2>How demand builds</h2>
+        <p class="sub">Forecast search interest for the six highest-priority topics, week by week around Diwali, against what happened last year.</p>
+      </div>
+      <div class="key"><span><i id="keyForecast"></i>Forecast</span><span><i class="ctx"></i>Last year</span></div>
+    </div>
+    <div class="multiples" id="mult"></div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div>
+        <h2>How reliable is this?</h2>
+        <p class="sub" id="accSub"></p>
+        <div id="acc" style="margin-top:20px"></div>
+        <p class="note">Error is WAPE: total forecast error divided by total actual interest, over the 12 weeks before Diwali and 4 weeks after. Lower is better.</p>
+      </div>
+      <div>
+        <h2>What drives the forecast</h2>
+        <p class="sub">Share of the LightGBM model's decisions that use each input.</p>
+        <div id="imp" style="margin-top:20px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div>
+        <h2>Every topic</h2>
+        <p class="sub">Select a column heading to sort. Refresh dates apply to pages that already exist.</p>
+      </div>
+    </div>
+    <div class="table-wrap"><table id="tbl"></table></div>
+  </section>
+
+  <footer>
+    <p id="foot"></p>
+    <ul>
+      <li>Google Trends values are relative and sampled, so they shift slightly between downloads.</li>
+      <li>This forecasts search interest, not traffic or sales. Priority multiplies it by keyword volume and an intent weight.</li>
+      <li>Publish-by dates assume a new page needs about four weeks to be indexed and start ranking.</li>
+    </ul>
+  </footer>
+</div>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+
+const $ = (s, el = document) => el.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const svgEl = (tag, attrs = {}) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const THEMES = ["gifting", "sales", "decor", "recipes", "greetings", "fashion", "rituals", "travel", "other"];
+const themeVar = t => `var(--t-${THEMES.includes(t) ? t : "other"})`;
+const D = s => new Date(s + "T00:00:00");
+const fmt = s => s ? D(s).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "–";
+const fmtLong = s => D(s).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const pct = v => (v * 100).toFixed(1) + "%";
+
+/* ---------- theme toggle ---------- */
+(function () {
+  const btn = $("#themeBtn"), root = document.documentElement;
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  try { const s = localStorage.getItem("dcc-theme"); if (s) root.dataset.theme = s; } catch (e) {}
+  const label = () => btn.textContent = isDark() ? "Light mode" : "Dark mode";
+  btn.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("dcc-theme", root.dataset.theme); } catch (e) {}
+    label();
+  });
+  label();
+})();
+
+/* ---------- tooltip ---------- */
+const tip = $("#tip");
+function showTip(x, y, title, rows) {
+  tip.replaceChildren(el("b", null, title));
+  rows.forEach(([k, v]) => { const r = el("div", "row"); r.append(el("span", null, k), el("span", null, v)); tip.append(r); });
+  tip.classList.add("on");
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(x + 14, innerWidth - w - 8) + "px";
+  tip.style.top = (y + h + 20 > innerHeight ? y - h - 12 : y + 16) + "px";
+}
+const hideTip = () => tip.classList.remove("on");
+
+/* ---------- header ---------- */
+const M = DATA.meta, CAL = DATA.calendar;
+const byPublish = [...CAL].sort((a, b) => a.publish_by.localeCompare(b.publish_by));
+const first = byPublish[0], last = byPublish[byPublish.length - 1];
+const topPick = [...CAL].sort((a, b) => b.priority - a.priority)[0];
+$("#title").textContent = `Diwali ${M.season} content calendar`;
+document.title = `Diwali ${M.season} Content Calendar`;
+$("#lead").innerHTML = "";
+$("#lead").append(
+  "Start with ", el("strong", null, first.cluster_name), ` by ${fmt(first.publish_by)}. `,
+  `All ${CAL.length} topics need to be live by ${fmt(last.publish_by)}, and `,
+  el("strong", null, topPick.cluster_name), " is the biggest opportunity."
+);
+[["Diwali", fmtLong(M.diwali)], ["Topics planned", CAL.length],
+ ["Forecast method", M.method_label], ["Backtest error", `${pct(M.wape[M.method])} in ${M.test_season}`]]
+  .forEach(([k, v]) => { const d = el("div"); d.append(el("b", null, String(v)), k); $("#facts").append(d); });
+
+/* ---------- hero timeline ---------- */
+(function () {
+  const themes = [...new Set(CAL.map(r => r.theme))].sort((a, b) => THEMES.indexOf(a) - THEMES.indexOf(b));
+  const lg = $("#tlLegend");
+  themes.forEach(t => { const s = el("span"); const sw = el("i", "sw"); sw.style.background = themeVar(t); s.append(sw, t[0].toUpperCase() + t.slice(1)); lg.append(s); });
+  [["prep", "Getting indexed"], ["demand", "Search demand"], ["peak", "Peak week"]].forEach(([c, t]) => {
+    const s = el("span"); s.append(el("i", "sw " + c), t); lg.append(s);
+  });
+
+  const t0 = Math.min(...CAL.map(r => +D(r.publish_by))) - 7 * 864e5;
+  const t1 = Math.max(...CAL.map(r => +D(r.decay_end)), +D(M.diwali)) + 10 * 864e5;
+  const x = s => ((+D(s) - t0) / (t1 - t0) * 100).toFixed(3) + "%";
+  const grid = $("#tl");
+
+  const axis = el("div", "tl-axis"); axis.append(el("div", "spacer"));
+  const ticks = el("div", "ticks");
+  for (let d = new Date(t0); d <= t1; d.setDate(d.getDate() + 1)) {
+    if (d.getDate() === 1) {
+      const iso = d.toISOString().slice(0, 10);
+      if (Math.abs(+d - +D(M.diwali)) < (t1 - t0) * 0.06) continue;   // keep room for the Diwali label
+      const t = el("span", "tick", d.toLocaleDateString("en-GB", { month: "short" }));
+      t.style.left = x(iso); ticks.append(t);
+    }
+  }
+  axis.append(ticks); grid.append(axis);
+
+  byPublish.forEach(r => {
+    const row = el("div", "tl-row"); row.tabIndex = 0;
+    row.setAttribute("aria-label", `${r.cluster_name}: publish by ${fmt(r.publish_by)}, demand from ${fmt(r.ramp_start)}, peaks ${fmt(r.peak_date)}`);
+    const lab = el("div", "label", r.cluster_name); lab.append(el("small", null, `Publish by ${fmt(r.publish_by)}`));
+    const tr = el("div", "track");
+    const prep = el("div", "seg prep"); prep.style.left = x(r.publish_by);
+    prep.style.width = `calc(${x(r.ramp_start)} - ${x(r.publish_by)} - 1px)`; prep.style.background = themeVar(r.theme);
+    const dem = el("div", "seg demand"); dem.style.left = `calc(${x(r.ramp_start)} + 1px)`;
+    dem.style.width = `calc(${x(r.decay_end)} - ${x(r.ramp_start)} - 1px)`; dem.style.background = themeVar(r.theme);
+    const pk = el("div", "peak-dot"); pk.style.left = x(r.peak_date);
+    tr.append(prep, dem, pk); row.append(lab, tr); grid.append(row);
+    const rows = [["Publish by", fmt(r.publish_by)], ["Refresh by", fmt(r.refresh_by)], ["Demand starts", fmt(r.ramp_start)],
+                  ["Peak week", fmt(r.peak_date)], ["Priority", r.priority.toFixed(0) + " / 100"]];
+    row.addEventListener("pointermove", e => showTip(e.clientX, e.clientY, r.cluster_name, rows));
+    row.addEventListener("pointerleave", hideTip);
+    row.addEventListener("focus", () => { const b = row.getBoundingClientRect(); showTip(b.left + b.width / 2, b.bottom - 8, r.cluster_name, rows); });
+    row.addEventListener("blur", hideTip);
+  });
+
+  const lamp = el("div", "lamp-line");
+  const tag = el("div", "lamp-tag");
+  tag.innerHTML = '<svg viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1c1.6 2.2 2.4 3.7 2.4 5 0 1.4-1 2.4-2.4 2.4S4.6 7.4 4.6 6C4.6 4.7 5.4 3.2 7 1z" fill="currentColor"/><path d="M1 10h12c-.6 2.8-2.9 4.6-6 4.6S1.6 12.8 1 10z" fill="currentColor" opacity=".55"/></svg>';
+  tag.append("Diwali");
+  const overlay = el("div"); overlay.style.cssText = "position:absolute;top:0;bottom:0;right:0;left:var(--label);pointer-events:none";
+  lamp.style.left = x(M.diwali); tag.style.left = x(M.diwali);
+  overlay.append(lamp, tag); grid.append(overlay);
+})();
+
+/* ---------- small multiples ---------- */
+(function () {
+  $("#keyForecast").style.borderTopColor = "var(--ink)";
+  const W = 300, H = 150, P = { l: 26, r: 8, t: 10, b: 22 };
+  const host = $("#mult");
+  DATA.curves.forEach(c => {
+    const box = el("div", "mult");
+    const peakWk = c.rel_week[c.forecast.indexOf(Math.max(...c.forecast))];
+    box.append(el("h3", null, c.cluster_name),
+               el("p", null, peakWk === 0 ? "Peaks in Diwali week" : `Peaks ${Math.abs(peakWk)} week${Math.abs(peakWk) > 1 ? "s" : ""} ${peakWk < 0 ? "before" : "after"} Diwali`));
+    const xs = c.rel_week, x0 = xs[0], x1 = xs[xs.length - 1];
+    const X = w => P.l + (w - x0) / (x1 - x0) * (W - P.l - P.r), Y = v => P.t + (1 - v / 100) * (H - P.t - P.b);
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img",
+      "aria-label": `${c.cluster_name}: forecast peaks at ${Math.round(Math.max(...c.forecast))} in week ${peakWk}` });
+    [0, 50, 100].forEach(v => {
+      svg.append(svgEl("line", { x1: P.l, x2: W - P.r, y1: Y(v), y2: Y(v), class: "gridline" }));
+      const t = svgEl("text", { x: P.l - 6, y: Y(v) + 3, "text-anchor": "end", class: "axis-text" }); t.textContent = v; svg.append(t);
+    });
+    [-16, -8, 0, 8].filter(w => w >= x0 && w <= x1).forEach(w => {
+      const t = svgEl("text", { x: X(w), y: H - 6, "text-anchor": "middle", class: "axis-text" });
+      t.textContent = w === 0 ? "Diwali" : (w > 0 ? "+" : "") + w + "w"; svg.append(t);
+    });
+    svg.append(svgEl("line", { x1: X(0), x2: X(0), y1: P.t, y2: H - P.b, stroke: "var(--lamp)", "stroke-width": 1.5 }));
+    const path = arr => arr.map((v, i) => v == null ? null : `${X(xs[i]).toFixed(1)},${Y(v).toFixed(1)}`)
+      .reduce((s, p, i, a) => p == null ? s : s + (i === 0 || a[i - 1] == null ? "M" : "L") + p, "");
+    if (c.last_year.some(v => v != null))
+      svg.append(svgEl("path", { d: path(c.last_year), fill: "none", stroke: "var(--context)", "stroke-width": 1.5, "stroke-linejoin": "round" }));
+    svg.append(svgEl("path", { d: path(c.forecast), fill: "none", stroke: themeVar(c.theme), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    const cross = svgEl("line", { y1: P.t, y2: H - P.b, stroke: "var(--ink-3)", "stroke-width": 1, opacity: 0 });
+    const dot = svgEl("circle", { r: 4, fill: themeVar(c.theme), stroke: "var(--page)", "stroke-width": 2, opacity: 0 });
+    svg.append(cross, dot);
+    const hit = svgEl("rect", { x: P.l, y: 0, width: W - P.l - P.r, height: H, fill: "transparent" });
+    hit.addEventListener("pointermove", e => {
+      const b = svg.getBoundingClientRect(), vx = (e.clientX - b.left) / b.width * W;
+      let i = Math.round((vx - P.l) / (W - P.l - P.r) * (xs.length - 1)); i = Math.max(0, Math.min(xs.length - 1, i));
+      cross.setAttribute("x1", X(xs[i])); cross.setAttribute("x2", X(xs[i])); cross.setAttribute("opacity", 1);
+      dot.setAttribute("cx", X(xs[i])); dot.setAttribute("cy", Y(c.forecast[i])); dot.setAttribute("opacity", 1);
+      const wk = xs[i] === 0 ? "Diwali week" : `${Math.abs(xs[i])} week${Math.abs(xs[i]) > 1 ? "s" : ""} ${xs[i] < 0 ? "before" : "after"} Diwali`;
+      showTip(e.clientX, e.clientY, wk, [["Forecast", Math.round(c.forecast[i])], ["Last year", c.last_year[i] == null ? "–" : Math.round(c.last_year[i])]]);
+    });
+    hit.addEventListener("pointerleave", () => { cross.setAttribute("opacity", 0); dot.setAttribute("opacity", 0); hideTip(); });
+    svg.append(hit); box.append(svg); host.append(box);
+  });
+})();
+
+/* ---------- reliability + drivers ---------- */
+function hbars(host, items, fmtV, max) {
+  items.forEach(it => {
+    const r = el("div", "hbar");
+    const b = el("div", "bar" + (it.win ? " win" : "")); b.style.width = Math.max(1, it.value / max * 100) + "%";
+    const track = el("div"); track.append(b);
+    r.append(el("div", "name" + (it.win ? " win" : ""), it.label), track, el("div", "val", fmtV(it.value)));
+    host.append(r);
+  });
+}
+(function () {
+  const labels = { lightgbm: "LightGBM model", naive: "Same week last year", blend: "Blend of both" };
+  const items = Object.entries(M.wape).map(([k, v]) => ({ label: labels[k] || k, value: v, win: k === M.method }))
+    .sort((a, b) => a.value - b.value);
+  $("#accSub").textContent = `Each method forecast the ${M.test_season} season using only earlier years. The ${labels[M.method].toLowerCase()} had the lowest error, so it produced this calendar.`;
+  hbars($("#acc"), items, pct, Math.max(...items.map(i => i.value)));
+
+  const names = { rel_week: "Weeks to Diwali", proximity: "Closeness to Diwali", month: "Month",
+    last_season: "Same week last year", last_season_avg3: "Last year, ±1 week", last_season_peak: "Last year's peak",
+    theme: "Topic theme", intent: "Search intent", keyword: "Keyword" };
+  const tot = DATA.importance.reduce((s, d) => s + d.value, 0) || 1;
+  const imp = DATA.importance.map(d => ({ label: names[d.feature] || d.feature, value: d.value / tot }));
+  hbars($("#imp"), imp, v => Math.round(v * 100) + "%", Math.max(...imp.map(i => i.value)));
+})();
+
+/* ---------- table ---------- */
+(function () {
+  const cols = [
+    { key: "cluster_name", label: "Topic", render: r => { const d = el("div", null, r.cluster_name); d.append(el("small", null, r.primary_keyword)); return d; } },
+    { key: "theme", label: "Theme", render: r => { const s = el("span", "theme-cell"); const sw = el("i", "sw"); sw.style.background = themeVar(r.theme); s.append(sw, r.theme); return s; } },
+    { key: "priority", label: "Priority", num: true, render: r => { const d = el("div", "pri"); d.append(el("span", "num", r.priority.toFixed(0))); const b = el("span", "bar"); b.style.width = (r.priority * 0.8) + "px"; d.append(b); return d; } },
+    { key: "publish_by", label: "Publish by", render: r => fmt(r.publish_by) },
+    { key: "refresh_by", label: "Refresh by", render: r => fmt(r.refresh_by) },
+    { key: "peak_date", label: "Peak", render: r => fmt(r.peak_date) },
+    { key: "intent", label: "Page", render: r => { const d = el("div", null, r.page_type || r.intent); d.append(el("small", null, r.intent)); return d; } },
+    { key: "url_strategy", label: "URL plan", render: r => { const d = el("div", null, r.url_strategy); if (r.url_slug) { const c = el("code", null, "/" + r.url_slug + "/"); const s = el("small"); s.append(c); d.append(s); } return d; } },
+  ];
+  const tbl = $("#tbl"); let sortKey = "priority", dir = -1;
+  const thead = el("thead"), tr = el("tr"), tbody = el("tbody");
+  cols.forEach(c => {
+    const th = el("th"); th.scope = "col";
+    const b = el("button", null, c.label); b.type = "button";
+    b.addEventListener("click", () => { dir = sortKey === c.key ? -dir : (c.num ? -1 : 1); sortKey = c.key; draw(); });
+    th.append(b); tr.append(th); c.btn = b;
+  });
+  thead.append(tr); tbl.append(thead, tbody);
+  function draw() {
+    cols.forEach(c => c.key === sortKey ? c.btn.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending") : c.btn.removeAttribute("aria-sort"));
+    const rows = [...CAL].sort((a, b) => { const A = a[sortKey], B = b[sortKey]; return (typeof A === "number" ? A - B : String(A).localeCompare(String(B))) * dir; });
+    tbody.replaceChildren(...rows.map(r => { const tr = el("tr"); cols.forEach(c => { const td = el("td"); const v = c.render(r); td.append(v instanceof Node ? v : document.createTextNode(v)); tr.append(td); }); return tr; }));
+  }
+  draw();
+})();
+
+$("#foot").textContent = `Generated ${fmtLong(M.generated)} from ${M.n_keywords} keyword clusters. Diwali dates should be checked against a panchang.`;
+</script>
+</body>
+</html>

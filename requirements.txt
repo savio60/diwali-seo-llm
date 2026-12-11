@@ -1,0 +1,14 @@
+anthropic>=0.40
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+sentence-transformers>=3.0
+scikit-learn>=1.3
+numpy>=1.26
+plotly>=5.20
+# optional, for JS-heavy pages: playwright (then run: playwright install chromium)
+# forecaster.py
+pandas>=2.1
+pyarrow>=14
+lightgbm>=4.0
+pytrends>=4.9

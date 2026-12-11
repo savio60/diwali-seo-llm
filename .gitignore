@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.llm_cache/
+data/
+demo/
+audit_output/
+output/
+
+.env
+*.env
